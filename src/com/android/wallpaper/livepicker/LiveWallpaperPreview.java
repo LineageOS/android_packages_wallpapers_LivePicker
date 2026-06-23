@@ -41,7 +41,6 @@ import android.graphics.drawable.Drawable;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.IBinder;
-import android.os.ParcelFileDescriptor;
 import android.os.RemoteException;
 import android.service.wallpaper.IWallpaperConnection;
 import android.service.wallpaper.IWallpaperEngine;
@@ -703,6 +702,7 @@ public class LiveWallpaperPreview extends Activity {
             }
         }
 
+        @Override
         public void attachEngine(IWallpaperEngine engine, int displayId) {
             synchronized (this) {
                 if (mConnected) {
@@ -718,10 +718,6 @@ public class LiveWallpaperPreview extends Activity {
                     }
                 }
             }
-        }
-
-        public ParcelFileDescriptor setWallpaper(String name) {
-            return null;
         }
 
         @Override
